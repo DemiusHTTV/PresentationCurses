@@ -148,3 +148,10 @@
   max-height: 350px;
   object-fit: contain;
 }
+
+.reveal .price-list { font-size: 24px; }
+.reveal .coords { max-width: 860px; font-size: 24px; font-variant-numeric: tabular-nums; }
+.coords th { font-weight: normal; }
+.coords td { width: 26%; }
+.print-summary { margin: 0; list-style: none; }
+.print-summary li + li { margin-top: 8px; }
