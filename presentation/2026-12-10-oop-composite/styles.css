@@ -1,0 +1,157 @@
+@font-face {
+  font-family: Noto Sans;
+  src: url("assets/fonts/NotoSans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Noto Serif;
+  src: url("assets/fonts/NotoSerif-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #172554;
+  --blue: #1d4ed8;
+  --line: #bfdbfe;
+  --wash: #eff6ff;
+  --r-background-color: #fff;
+  --r-main-color: var(--ink);
+  --r-link-color: var(--blue);
+}
+
+.reveal {
+  background: #fff;
+  color: var(--ink);
+  font: 32px/1.35 "Noto Sans", sans-serif;
+}
+
+.reveal .slides { text-align: left; }
+.reveal .slides section { box-sizing: border-box; padding: 32px 64px; }
+
+.reveal h2 {
+  margin: 0 0 24px;
+  color: var(--blue);
+  font: 700 54px/1.13 "Noto Serif", serif;
+  letter-spacing: -.025em;
+}
+
+.reveal h2::before {
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-bottom: 20px;
+  background: var(--blue);
+  content: "";
+}
+
+.reveal p { margin: 0 0 20px; }
+.reveal .lead { max-width: 1080px; font-size: 37px; }
+.reveal .cover h2 { font-size: 74px; max-width: 1000px; }
+.reveal .kicker { font-size: 24px; color: var(--blue); }
+
+.cards, .flow, .actions {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  margin: 24px 0;
+}
+
+.cards > div, .flow > span {
+  flex: 1;
+  padding: 20px 24px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.cards strong { color: var(--blue); }
+.reveal .cards p { margin: 8px 0 0; font-size: 27px; }
+.flow { align-items: center; }
+.flow b { color: var(--blue); }
+.reveal .footnote { margin-top: 24px; color: #475569; font-size: 23px; }
+
+.actions { flex-wrap: wrap; margin: 16px 0; }
+.actions button {
+  padding: 9px 16px;
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.actions button[aria-pressed="true"], .actions button:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.stage { min-height: 128px; }
+.state:not([hidden]) { animation: appear 180ms ease-out; }
+.state[hidden], .print-summary { display: none; }
+.result { color: var(--blue); font-weight: 700; }
+.reveal table { width: 100%; font-size: 23px; border-collapse: collapse; }
+.reveal th, .reveal td { padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.reveal thead { background: var(--wash); color: var(--blue); }
+.reveal .quiz { padding-left: 1.15em; }
+.reveal .quiz li { margin-bottom: 11px; }
+.reveal .controls { color: var(--blue); }
+.reveal .progress { color: var(--blue); }
+.reveal .slide-number { color: var(--blue); background: #fff; }
+
+@keyframes appear {
+  from { opacity: .65; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state:not([hidden]) { animation: none; }
+}
+
+.print-pdf .demo > * { display: none; }
+.print-pdf .demo > .print-summary {
+  display: block;
+  padding: 20px 24px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+
+@media print {
+  .demo > * { display: none; }
+  .demo > .print-summary { display: block; }
+}
+
+.illustrated-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  align-items: center;
+  gap: 32px;
+}
+
+.reveal .illustrated-layout .lead { font-size: 32px; }
+.reveal .illustrated-layout .demo { font-size: 27px; }
+.illustrated-layout .cards > div,
+.illustrated-layout .flow > span { padding: 14px 16px; }
+.reveal .illustrated-layout .cards p { font-size: 24px; }
+.illustrated-layout .flow { font-size: 24px; }
+.illustrated-layout figure {
+  margin: 0;
+  text-align: center;
+}
+.illustrated-layout img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+
+.reveal .price-list { font-size: 24px; }
+.reveal .coords { max-width: 860px; font-size: 24px; font-variant-numeric: tabular-nums; }
+.coords th { font-weight: normal; }
+.coords td { width: 26%; }
+.print-summary { margin: 0; list-style: none; }
+.print-summary li + li { margin-top: 8px; }

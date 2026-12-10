@@ -155,3 +155,37 @@
 .coords td { width: 26%; }
 .print-summary { margin: 0; list-style: none; }
 .print-summary li + li { margin-top: 8px; }
+
+.geometry {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  gap: 48px;
+}
+.diagram, .hole {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: var(--wash);
+}
+.diagram { width: 252px; height: 252px; }
+.diagram span {
+  width: 176px;
+  height: 176px;
+  box-sizing: border-box;
+  border: 2px solid var(--blue);
+  background: linear-gradient(45deg, transparent 49.5%, var(--blue) 49.5% 50.5%, transparent 50.5%), #dbeafe;
+}
+.fit { display: flex; align-items: center; gap: 28px; }
+.hole { width: 180px; height: 180px; flex: 0 0 180px; }
+.hole span {
+  width: var(--size);
+  height: var(--size);
+  box-sizing: border-box;
+  background: #bfdbfe80;
+  border: 2px solid var(--ink);
+}
+.hole .round { border-radius: 50%; }
