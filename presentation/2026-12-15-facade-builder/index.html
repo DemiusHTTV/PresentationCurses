@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фасад и Строитель · C#</title>
+<link rel="stylesheet" href="assets/reveal/dist/reset.css">
+<link rel="stylesheet" href="assets/reveal/dist/reveal.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section id="start" class="cover">
+<h2>Кому поручить сложную работу?</h2>
+<p class="kicker">ООП на C# · уроки 15 и 16</p><div class="cards"><div><strong>Одна команда</strong><p>Вы уходите из дома. Нужно выключить свет, перевести климат в экономичный режим и включить охрану.</p></div><div><strong>Несколько шагов</strong><p>Нужно собрать спорткар и подготовить руководство к его комплектации.</p></div></div>
+<aside class="notes">Спросите, кто должен знать последовательность в каждой задаче. Первый сценарий запускает готовые службы, второй постепенно формирует результат. Вернитесь к этому различию в конце.</aside>
+</section>
+
+<section id="facade" class="">
+<h2>Фасад дает простой вход в подсистему</h2>
+<div class="illustrated-layout"><div><p class="lead">Фасад – структурный паттерн. Он предоставляет упрощенный интерфейс к выбранным возможностям сложной подсистемы.</p><p>Подсистема – группа классов, которые вместе выполняют часть работы программы.</p></div><figure><img src="assets/figures/facade.png" alt="Здание со сложной системой за простым фасадом"></figure></div>
+<aside class="notes">Интерфейс здесь – набор доступных клиенту операций, в C# для этого не всегда нужно отдельное объявление интерфейса. Фасад вызывает готовые компоненты в нужном порядке. Их специальные возможности могут оставаться доступными напрямую. Рисунок 1 урока 15.</aside>
+</section>
+
+<section id="home" class="">
+<h2>Что сделает кнопка «Уйти из дома»?</h2>
+<p class="lead">У каждой службы своя задача. Кто будет вызывать их в нужном порядке?</p><div class="demo"><div class="actions"><button type="button" data-state="0">До команды</button><button type="button" data-state="1">Уйти из дома</button></div><div class="stage" aria-live="polite"><div class="state"><div class="cards"><div><strong>Свет</strong><p>Включен</p></div><div><strong>Климат</strong><p>Обычный режим</p></div><div><strong>Мультимедиа</strong><p>Работает</p></div><div><strong>Охрана</strong><p>Выключена</p></div></div><p class="result">Системы находятся в обычном режиме.</p></div><div class="state" hidden><div class="cards"><div><strong>Свет</strong><p>Выключен</p></div><div><strong>Климат</strong><p>Экономичный режим</p></div><div><strong>Мультимедиа</strong><p>Выключено</p></div><div><strong>Охрана</strong><p>Включена</p></div></div><p class="result">Фасад вызвал четыре службы. Охрану включили последней.</p></div></div><ul class="print-summary"><li>Системы находятся в обычном режиме.</li><li>Фасад вызвал четыре службы. Охрану включили последней.</li></ul></div>
+<aside class="notes">Службы взяты из задания про умный дом. Исходные состояния и порядок показаны как учебный сценарий. Спросите, кто знает порядок: кнопка вызывает фасад, фасад вызывает службы, службы выполняют свою работу.</aside>
+</section>
+
+<section id="video" class="">
+<h2>Один запрос на конвертацию видео</h2>
+<p class="lead">Вход – видео в OGG. Цель – получить видео в MP4.</p><div class="demo"><div class="actions"><button type="button" data-state="0">Запрос приложения</button><button type="button" data-state="1">Шаги фасада</button><button type="button" data-state="2">Что получит клиент</button></div><div class="stage" aria-live="polite"><div class="state"><div class="flow"><span>Исходное видео</span><b aria-hidden="true">→</b><span>Конвертировать в MP4</span></div><p class="result">Приложение передает имя файла и целевой формат.</p></div><div class="state" hidden><div class="flow"><span>Открыть файл и определить кодек</span><b aria-hidden="true">→</b><span>Прочитать и преобразовать данные</span><b aria-hidden="true">→</b><span>Свести звук</span></div><p class="result">Фасад координирует чтение, преобразование и обработку звука.</p></div><div class="state" hidden><div class="flow"><span>Готовый результат</span><b aria-hidden="true">→</b><span>Приложение</span></div><p class="result">Клиент получает результат конвертации целиком.</p></div></div><ul class="print-summary"><li>Приложение передает имя файла и целевой формат.</li><li>Фасад координирует чтение, преобразование и обработку звука.</li><li>Клиент получает результат конвертации целиком.</li></ul></div>
+<aside class="notes">Имя файла в методичке – my-best-video.ogg. Кодек – средство кодирования и декодирования аудио или видео. В редакторе покажите, где выбирается целевой кодек. Пример имитирует обработку, реальный файл не конвертируется. Если заменить внутреннюю библиотеку и сохранить операции фасада, клиентский вызов можно оставить прежним.</aside>
+</section>
+
+<section id="shop" class="">
+<h2>Где заканчивается работа фасада?</h2>
+<div class="illustrated-layout"><div><p class="lead">При оформлении заказа фасад получает товары из корзины, запрашивает сумму, запускает оплату и затем передает заказ в доставку.</p></div><figure><img src="assets/figures/shop.png" alt="Сотрудник принимает заказ и взаимодействует с отделами магазина"></figure></div>
+<aside class="notes">Рисунок 2 и мини-кейс урока 15. Спросите, кому поручить расчет суммы. Ответ – сервису корзины. Фасад координирует шаги. Если оплата не прошла, оформление должно остановиться до доставки. В примере методички показан успешный сценарий. Типичная ошибка – собрать всю логику сервисов в одном фасаде.</aside>
+</section>
+
+<section id="builder" class="">
+<h2>Строитель создает объект по шагам</h2>
+<div class="illustrated-layout"><div><p class="lead">Строитель – порождающий паттерн. Он отделяет процесс сборки сложного объекта от его представления.</p><p>Каждый строитель выполняет общие шаги по-своему и выдает готовый результат.</p></div><figure><img src="assets/figures/builder.png" alt="Производственная линия, на которой продукт собирается из отдельных частей"></figure></div>
+<aside class="notes">Рисунок 1 урока 16. Представление – вид итогового результата, например сам автомобиль или руководство. В отличие от примера с фасадом здесь каждый шаг формирует часть создаваемого продукта.</aside>
+</section>
+
+<section id="house" class="">
+<h2>Зачем разбивать создание на шаги?</h2>
+<div class="illustrated-layout"><div><p class="lead">У дома есть стены, двери, окна и крыша. Бассейн и сад нужны лишь в отдельных комплектациях.</p><p>Клиент может выбрать нужные шаги сборки.</p></div><figure><img src="assets/figures/houses.png" alt="Варианты домов с разными дополнительными частями"></figure></div>
+<aside class="notes">Рисунки 2–4 урока 16. Попросите назвать обязательные и дополнительные шаги. Сравните с длинным списком параметров конструктора. Строитель хранит промежуточный результат у себя. Готовый продукт выдается после окончания выбранных шагов.</aside>
+</section>
+
+<section id="roles" class="">
+<h2>Директор выбирает шаги, строитель выполняет</h2>
+<div class="flow"><span>Клиент<br>Выбирает строителя</span><b aria-hidden="true">→</b><span>Директор<br>Задает порядок</span><b aria-hidden="true">→</b><span>Строитель<br>Собирает результат</span></div><p class="lead">Если готовый сценарий сборки не нужен, клиент может вызывать шаги напрямую.</p>
+<aside class="notes">По рисунку 6. Интерфейс строителя объявляет общие шаги, которые директор может вызывать у разных строителей. Директор необязателен. Спросите, кто знает, как установить двигатель или как описать его в руководстве. Ответ – конкретный строитель.</aside>
+</section>
+
+<section id="sports" class="">
+<h2>Как собирается спорткар?</h2>
+<div class="demo"><div class="actions"><button type="button" data-state="0">Начать заново</button><button type="button" data-state="1">Выбрать сиденья</button><button type="button" data-state="2">Добавить двигатель</button><button type="button" data-state="3">Добавить навигацию</button></div><div class="stage" aria-live="polite"><div class="state"><div class="cards"><div><strong>Состояние</strong><p>Пустая сборка</p></div></div><p class="result">Начали с чистой сборки.</p></div><div class="state" hidden><div class="cards"><div><strong>Состояние</strong><p>2 сиденья</p></div></div><p class="result">Первый шаг добавил 2 сиденья.</p></div><div class="state" hidden><div class="cards"><div><strong>Уже есть</strong><p>2 сиденья</p></div><div><strong>Добавили</strong><p>Двигатель SportEngine</p></div></div><p class="result">Теперь есть 2 сиденья и двигатель SportEngine.</p></div><div class="state" hidden><div class="cards"><div><strong>Готовый спорткар</strong><p>2 сиденья, двигатель SportEngine и GPS</p></div></div><p class="result">После добавления GPS спорткар готов.</p></div></div><ul class="print-summary"><li>Начали с чистой сборки.</li><li>Первый шаг добавил 2 сиденья.</li><li>Теперь есть 2 сиденья и двигатель SportEngine.</li><li>После добавления GPS спорткар готов.</li></ul></div>
+<aside class="notes">Данные и порядок из примера урока 16: сбросить сборку, добавить два сиденья, двигатель SportEngine и GPS. GPS – спутниковая навигация. Перед последним шагом спросите, каких данных пока не хватает. В редакторе покажите, что повторная сборка начинается со сброса.</aside>
+</section>
+
+<section id="products" class="">
+<h2>Те же шаги, два разных результата</h2>
+<p class="lead">Директор использует сценарий спорткара с двумя строителями.</p><div class="demo"><div class="actions"><button type="button" data-state="0">Строитель автомобиля</button><button type="button" data-state="1">Строитель руководства</button></div><div class="stage" aria-live="polite"><div class="state"><div class="cards"><div><strong>Итог</strong><p>Автомобиль</p></div><div><strong>Содержимое</strong><p>2 сиденья, двигатель SportEngine и GPS</p></div></div><p class="result">Строитель автомобиля добавляет компоненты.</p></div><div class="state" hidden><div class="cards"><div><strong>Итог</strong><p>Руководство</p></div><div><strong>Содержимое</strong><p>Описания двух сидений, двигателя SportEngine и GPS</p></div></div><p class="result">Строитель руководства записывает описания тех же компонентов.</p></div></div><ul class="print-summary"><li>Строитель автомобиля добавляет компоненты.</li><li>Строитель руководства записывает описания тех же компонентов.</li></ul></div>
+<aside class="notes">Пример автомобиля и руководства, рисунок 7. Перед переключением спросите, изменятся ли шаги директора и совпадут ли типы результатов. Ответ: шаги те же, продукты разные. Общий интерфейс нужен строителям. В редакторе покажите, как клиент получает у каждого строителя свой результат.</aside>
+</section>
+
+<section id="choose" class="">
+<h2>Как выбрать паттерн?</h2>
+<div class="cards"><div><strong>Фасад · структурный</strong><p>Упростить обращение к готовым службам.</p></div><div><strong>Строитель · порождающий</strong><p>Управлять шагами создания сложного продукта.</p></div></div><ol class="quiz"><li>Редактору нужна одна команда для конвертации видео.</li><li>Одни шаги должны собрать машину и сформировать руководство.</li></ol>
+<aside class="notes">Ответы: Фасад и Строитель. Для сравнения с прошлым уроком спросите, что делать при несовместимых форматах двух интерфейсов. Ответ – Адаптер. Строитель и Абстрактная фабрика относятся к порождающим, но первый организует шаги сборки, вторая выпускает семейство связанных продуктов.</aside>
+</section>
+
+<section id="source" class="">
+<h2>Материалы урока</h2>
+<p class="lead">«OOPC#. Урок 15. Паттерн Фасад (Facade)»</p><p class="lead">«OOPC#. Урок 16. Паттерн Строитель (Builder)»</p><p class="footnote">Материалы Journal · умный дом, видеоконвертер, оформление заказа, сборка автомобиля и руководства.</p>
+<aside class="notes">Урок 15: вводный сценарий, решение, структура, видеоконвертер и мини-кейс. Урок 16: решение, роли, директор и пример с автомобилем. В сохраненных методичках нет номеров страниц.</aside>
+</section>
+</div></div>
+<script src="assets/reveal/dist/reveal.js"></script>
+<script src="assets/reveal/plugin/notes/notes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
